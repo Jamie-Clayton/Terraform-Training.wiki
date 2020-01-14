@@ -38,6 +38,9 @@ Path to the windows openssh executables
 
 ## References
 [GIT with SSH](https://dev.to/bdbch/setting-up-ssh-and-git-on-windows-10-2khk)
+
 [Troubleshooting Windows OpenSSH](https://github.com/PowerShell/Win32-OpenSSH/issues/1133)
+
 [Microsoft OpenSSH overview](https://docs.microsoft.com/en-us/windows-server/administration/openssh/openssh_overview)
+
 [Powershell OpenSSH Wiki](https://github.com/powershell/Win32-OpenSSH/wiki)
