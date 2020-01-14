@@ -44,3 +44,5 @@ Path to the windows openssh executables
 [Microsoft OpenSSH overview](https://docs.microsoft.com/en-us/windows-server/administration/openssh/openssh_overview)
 
 [Powershell OpenSSH Wiki](https://github.com/powershell/Win32-OpenSSH/wiki)
+
+[OpenSSH on Windows 1709 walkthrough](https://devblogs.microsoft.com/powershell/using-the-openssh-beta-in-windows-10-fall-creators-update-and-windows-server-1709/)
