@@ -32,6 +32,10 @@ You will be prompted for a passphase.
 
 `VsCode C:\Users\%profilename%\.ssh\id_rsa.pub`
 
+Path to the windows openssh executables
+
+`explorer C:\Windows\System32\OpenSSH\`
+
 ## References
 [GIT with SSH](https://dev.to/bdbch/setting-up-ssh-and-git-on-windows-10-2khk)
 [Troubleshooting Windows OpenSSH](https://github.com/PowerShell/Win32-OpenSSH/issues/1133)
