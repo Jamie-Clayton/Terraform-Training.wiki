@@ -7,9 +7,9 @@
 You will be prompted for the name. 
 
 ### Name Options
-1. Leave it blank and a c:\users\%profilename%\id_rsa file with no exection is created (default SSH private key storage).
+1. Leave it blank and a c:\users\\%profilename%\id_rsa file with no exection is created (default SSH private key storage).
 2. Provide a Name with no extention
-3. Provide a full path.  By convention c:\users\%profilename%\.ssh\ should contain all your personal keys. These paths may not be visible in windows explorer (due to the dot at the start of the folder name.
+3. Provide a full path.  By convention c:\users\\%profilename%\\.ssh\ should contain all your personal keys. These paths may not be visible in windows explorer (due to the dot at the start of the folder name.
 
 You will be prompted for a passphase.
 
