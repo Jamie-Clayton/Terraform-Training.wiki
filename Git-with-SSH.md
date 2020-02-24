@@ -2,41 +2,88 @@
 
 ## Create a public/private Key
 
-`ssh-keygen -t rsa -b 4096 -C me@example.com`
+```powershell
+# Navigate to the folder that stores ssh keys (convention)
+cd ~\.ssh\
 
-You will be prompted for the name. 
+# Create a new ssh key pair
+ssh-keygen -t rsa -b 4096 -C me@example.com
+```
+
+You will be prompted for the name.
 
 ### Name Options
-1. Leave it blank and a c:\users\\%profilename%\id_rsa file with no exection is created (default SSH private key storage).
-2. Provide a Name with no extention
+
+1. Leave it blank and a c:\users\\%profilename%\id_rsa file with no file extension is created (default SSH private key storage).
+2. Provide a Name with no file extension
 3. Provide a full path.  By convention c:\users\\%profilename%\\.ssh\ should contain all your personal keys. These paths may not be visible in windows explorer (due to the dot at the start of the folder name.
 
-You will be prompted for a passphase.
+You will be prompted for a passphrase.
 
-### Passphase Options
-1. Leave it blank, and you will not be prompted for passphase when using it. BUT anyone can then use the key is compromised.
-2. Provide a passphase, where normal password 
+### Passphrase Options
 
-## Windows Cheatsheet
-`ssh -V`
+1. Leave it blank, and you will not be prompted for passphrase when using it. BUT anyone can then use the key is compromised.
+2. Provide a passphrase, where normal password.
 
-`Get-Service | select -property name,starttype`
+## Windows Cheat sheet
 
-`Get-Service ssh-agent`
+Ensure that the appropriate open ssh services are running on windows and they are configured for use by Git
 
-`Set-Service -Name ssh-agent -StartupType Manual`
+```powershell
+# Get the version of SSH
+ssh -V
 
-`Set-Service -Name ssh-agent -StartupType Automatic`
+# Find all the services running
+Get-Service | select -property name,starttype
 
-`ssh-add {identifier}_{EncryptionType}`
+# Show the ssh-agent status (We need it running if you want to use SSH keys in windows)
+Get-Service ssh-agent
 
-`VsCode C:\Users\%profilename%\.ssh\id_rsa.pub`
+# Set the service to manual start (or off if you no longer want it running)
+Set-Service -Name ssh-agent -StartupType Manual
 
-Path to the windows openssh executables
+# Set the service to automatic start
+Set-Service -Name ssh-agent -StartupType Automatic
 
-`explorer C:\Windows\System32\OpenSSH\`
+# View the ssh components installed in windows.
+explorer C:\Windows\System32\OpenSSH\
+```
+
+Create SSH keys (Public and Private) for authentication with git
+
+```powershell
+# Navigate to the folder that stores ssh keys (convention)
+cd ~\.ssh\
+
+# Create a new ssh key pair
+ssh-keygen -t rsa -b 4096 -C "jamie.clayton@arq.group"
+
+# Copy your public/private key pair to your password manager/vault (you should maintain security on the private key (no file extension))
+
+# Review the ssh key details needed for your github.com, dev.azure.com, bitbucket.org git accounts.
+VsCode ~\.ssh\id_rsa.pub
+
+# Navigate to https://github.com/settings/keys and place the contents of the pub file into github settings for your profile.
+
+# Open Sourcetree -> Tools -> Add sshkey and navigate to your private key (no extension).
+# Confirm a repository that has a ssh url works as expected. (fetch).
+
+# Bug in ssh-add - https://github.com/PowerShell/Win32-OpenSSH/issues/1234
+# As a workaround to unblock you, could you create/install a dummy sshd service like this:
+sc.exe create sshd binPath=C:\Windows\System32\OpenSSH\ssh.exe
+
+# Add ssh private key to acceptable keys
+ssh-add ~\.ssh\jamie-github
+
+# Confirm the key was added
+ssh-add -L
+
+# Test the Git fetch/pull/push commands to confirm the key has been correctly registered.
+
+```
 
 ## References
+
 [GIT with SSH](https://dev.to/bdbch/setting-up-ssh-and-git-on-windows-10-2khk)
 
 [Troubleshooting Windows OpenSSH](https://github.com/PowerShell/Win32-OpenSSH/issues/1133)
