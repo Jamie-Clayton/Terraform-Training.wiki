@@ -56,12 +56,14 @@ Create SSH keys (Public and Private) for authentication with git
 cd ~\.ssh\
 
 # Create a new ssh key pair
-ssh-keygen -t rsa -b 4096 -C "jamie.clayton@arq.group"
+ssh-keygen -t rsa -b 4096 -C "me@example.com"
 
 # Copy your public/private key pair to your password manager/vault (you should maintain security on the private key (no file extension))
+# Name the file appropriately.
 
 # Review the ssh key details needed for your github.com, dev.azure.com, bitbucket.org git accounts.
 VsCode ~\.ssh\id_rsa.pub
+VsCode ~\.ssh\me-github.pub
 
 # Navigate to https://github.com/settings/keys and place the contents of the pub file into github settings for your profile.
 
@@ -74,7 +76,7 @@ VsCode ~\.ssh\id_rsa.pub
 sc.exe create sshd binPath=C:\Windows\System32\OpenSSH\ssh.exe
 
 # Add ssh private key to acceptable keys
-ssh-add ~\.ssh\jamie-github
+ssh-add ~\.ssh\me-github
 
 # Confirm the key was added
 ssh-add -L
