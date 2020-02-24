@@ -98,3 +98,5 @@ git push origin
 [Powershell OpenSSH Wiki](https://github.com/powershell/Win32-OpenSSH/wiki)
 
 [OpenSSH on Windows 1709 walkthrough](https://devblogs.microsoft.com/powershell/using-the-openssh-beta-in-windows-10-fall-creators-update-and-windows-server-1709/)
+
+[ssh-add on Windows workaround](https://github.com/PowerShell/Win32-OpenSSH/issues/1234)
