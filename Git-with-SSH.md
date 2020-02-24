@@ -68,7 +68,8 @@ VsCode ~\.ssh\id_rsa.pub
 # Open Sourcetree -> Tools -> Add sshkey and navigate to your private key (no extension).
 # Confirm a repository that has a ssh url works as expected. (fetch).
 
-# Bug in ssh-add - https://github.com/PowerShell/Win32-OpenSSH/issues/1234
+# https://github.com/PowerShell/Win32-OpenSSH/issues/1234
+# Bug in ssh-add on windows that causes ssh-add calls to misbehave.
 # As a workaround to unblock you, could you create/install a dummy sshd service like this:
 sc.exe create sshd binPath=C:\Windows\System32\OpenSSH\ssh.exe
 
