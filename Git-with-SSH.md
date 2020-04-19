@@ -1,4 +1,4 @@
-# Windows instructions
+# Windows SSH instructions
 
 ## Create a public/private Key
 
@@ -27,7 +27,7 @@ You will be prompted for a passphrase.
 
 ## Windows Cheat sheet
 
-Ensure that the appropriate open ssh services are running on windows and they are configured for use by Git
+Ensure that the appropriate open SSH services are running on windows and they are configured for use by Git.
 
 ```powershell
 # Get the version of SSH
@@ -100,3 +100,5 @@ git push origin
 [OpenSSH on Windows 1709 walk through](https://devblogs.microsoft.com/powershell/using-the-openssh-beta-in-windows-10-fall-creators-update-and-windows-server-1709/)
 
 [ssh-add on Windows workaround](https://github.com/PowerShell/Win32-OpenSSH/issues/1234)
+
+## Acknowledgements
